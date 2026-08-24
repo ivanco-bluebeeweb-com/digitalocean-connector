@@ -81,16 +81,16 @@ def _connect_section() -> ui.UINode:
             action="connect_digitalocean",
             submit_label="Verify and connect",
             children=[
-                _field("Personal Access Token", ui.Input(
-                    param_name="token", input_type="password",
+                _field("Personal Access Token", ui.Password(
+                    param_name="token",
                     placeholder="dop_v1_...",
                 )),
                 _field("Spaces Access Key (optional)", ui.Input(
                     param_name="spaces_access_key",
                     placeholder="Only needed to browse Spaces buckets",
                 )),
-                _field("Spaces Secret Key (optional)", ui.Input(
-                    param_name="spaces_secret_key", input_type="password",
+                _field("Spaces Secret Key (optional)", ui.Password(
+                    param_name="spaces_secret_key",
                     placeholder="Only needed to browse Spaces buckets",
                 )),
                 _field("Spaces region (optional)", ui.Input(
