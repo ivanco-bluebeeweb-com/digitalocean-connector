@@ -104,7 +104,7 @@ async def connect_digitalocean(ctx, params: ConnectDigitalOceanParams) -> Action
     return ActionResult.success(ProviderConnection(
         id=conn_id, title=record["title"], connected=True, detail="",
         email=record["email"], droplet_limit=record["droplet_limit"],
-    ))
+    ), summary="Digitalocean connected.")
 
 
 @chat.function(
@@ -123,7 +123,7 @@ async def disconnect_digitalocean(ctx, params: DisconnectDigitalOceanParams) -> 
     if len(remaining) == len(connections):
         return ActionResult.error("No connection found with that id.", code="DO_NO_CONNECTION")
     await _save_connections(ctx, remaining)
-    return ActionResult.success(DeleteResult(deleted=True, id=params.connection_id))
+    return ActionResult.success(DeleteResult(deleted=True, id=params.connection_id), summary="Digitalocean disconnected.")
 
 
 @chat.function(
@@ -143,7 +143,7 @@ async def list_connections(ctx, params: NoParams) -> ActionResult:
         )
         for c in connections
     ]
-    return ActionResult.success(ProviderConnectionList(connections=items))
+    return ActionResult.success(ProviderConnectionList(connections=items), summary="Connections listed.")
 
 
 # ──────────────────────────────────────────────────────────────────────────
@@ -179,7 +179,7 @@ async def get_cloud_overview(ctx, params: GetCloudOverviewParams) -> ActionResul
         databases_count=len(databases), kubernetes_clusters_count=len(clusters),
         load_balancers_count=len(lbs),
         month_to_date_balance=str(balance.get("month_to_date_balance", "")),
-    ))
+    ), summary="Cloud overview retrieved.")
 
 
 # ──────────────────────────────────────────────────────────────────────────
@@ -212,7 +212,7 @@ async def list_virtual_machines(ctx, params: ListDropletsParams) -> ActionResult
         )
         for d in items
     ]
-    return ActionResult.success(DropletList(droplets=out))
+    return ActionResult.success(DropletList(droplets=out), summary="Virtual machines listed.")
 
 
 @chat.function(
@@ -236,7 +236,7 @@ async def get_virtual_machine(ctx, params: DropletResourceParams) -> ActionResul
         size_slug=d.get("size_slug", ""), region=(d.get("region") or {}).get("slug", ""),
         image=(d.get("image") or {}).get("slug", ""), vcpus=d.get("vcpus", 0),
         memory=d.get("memory", 0), disk=d.get("disk", 0), created_at=d.get("created_at", ""),
-    ))
+    ), summary="Virtual machine retrieved.")
 
 
 @chat.function(
@@ -257,7 +257,7 @@ async def start_virtual_machine(ctx, params: DropletResourceParams) -> ActionRes
         await do.droplet_action(ctx, conn.get("token", ""), params.droplet_id, "power_on")
     except do.ProviderError as e:
         return _err("Couldn't power on that Droplet", e)
-    return ActionResult.success(DropletActionResult(droplet_id=params.droplet_id, action="power_on_requested"))
+    return ActionResult.success(DropletActionResult(droplet_id=params.droplet_id, action="power_on_requested"), summary="Virtual machine start requested.")
 
 
 @chat.function(
@@ -278,7 +278,7 @@ async def stop_virtual_machine(ctx, params: DropletResourceParams) -> ActionResu
         await do.droplet_action(ctx, conn.get("token", ""), params.droplet_id, "power_off")
     except do.ProviderError as e:
         return _err("Couldn't power off that Droplet", e)
-    return ActionResult.success(DropletActionResult(droplet_id=params.droplet_id, action="power_off_requested"))
+    return ActionResult.success(DropletActionResult(droplet_id=params.droplet_id, action="power_off_requested"), summary="Virtual machine stop requested.")
 
 
 @chat.function(
@@ -299,7 +299,7 @@ async def restart_virtual_machine(ctx, params: DropletResourceParams) -> ActionR
         await do.droplet_action(ctx, conn.get("token", ""), params.droplet_id, "reboot")
     except do.ProviderError as e:
         return _err("Couldn't reboot that Droplet", e)
-    return ActionResult.success(DropletActionResult(droplet_id=params.droplet_id, action="reboot_requested"))
+    return ActionResult.success(DropletActionResult(droplet_id=params.droplet_id, action="reboot_requested"), summary="Virtual machine restart requested.")
 
 
 # ──────────────────────────────────────────────────────────────────────────
@@ -327,7 +327,7 @@ async def list_storage_accounts(ctx, params: ListSpacesParams) -> ActionResult:
         SpacesBucket(name=b.get("name", ""), region=b.get("region", ""), created_at=b.get("created_at", ""))
         for b in items
     ]
-    return ActionResult.success(SpacesBucketList(buckets=out))
+    return ActionResult.success(SpacesBucketList(buckets=out), summary="Storage accounts listed.")
 
 
 # ──────────────────────────────────────────────────────────────────────────
@@ -359,7 +359,7 @@ async def list_sql_databases(ctx, params: ListDatabasesParams) -> ActionResult:
         )
         for d in items
     ]
-    return ActionResult.success(ManagedDatabaseList(databases=out))
+    return ActionResult.success(ManagedDatabaseList(databases=out), summary="Sql databases listed.")
 
 
 # ──────────────────────────────────────────────────────────────────────────
@@ -391,7 +391,7 @@ async def list_kubernetes_clusters(ctx, params: ListKubernetesParams) -> ActionR
         )
         for c in items
     ]
-    return ActionResult.success(KubernetesClusterList(clusters=out))
+    return ActionResult.success(KubernetesClusterList(clusters=out), summary="Kubernetes clusters listed.")
 
 
 # ──────────────────────────────────────────────────────────────────────────
@@ -423,7 +423,7 @@ async def list_load_balancers(ctx, params: ListLoadBalancersParams) -> ActionRes
         )
         for lb in items
     ]
-    return ActionResult.success(LoadBalancerList(load_balancers=out))
+    return ActionResult.success(LoadBalancerList(load_balancers=out), summary="Load balancers listed.")
 
 
 # ──────────────────────────────────────────────────────────────────────────
@@ -454,7 +454,7 @@ async def list_metric_alerts(ctx, params: ListMonitoringAlertsParams) -> ActionR
         )
         for a in items
     ]
-    return ActionResult.success(MonitoringAlertList(alerts=out))
+    return ActionResult.success(MonitoringAlertList(alerts=out), summary="Metric alerts listed.")
 
 
 # ──────────────────────────────────────────────────────────────────────────
@@ -483,4 +483,4 @@ async def query_costs(ctx, params: GetBillingParams) -> ActionResult:
         account_balance=str(b.get("account_balance", "")),
         month_to_date_usage=str(b.get("month_to_date_usage", "")),
         generated_at=b.get("generated_at", ""),
-    ))
+    ), summary="Query costs done.")
