@@ -38,6 +38,8 @@ class ProviderConnection(sdl.Entity):
 
 
 class ProviderConnectionList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     connections: list[ProviderConnection] = []
 
 
@@ -46,6 +48,7 @@ class DisconnectDigitalOceanParams(BaseModel):
 
 
 class DeleteResult(sdl.Entity):
+    title: str = ""
     deleted: bool = False
     id: str = ""
 
@@ -64,6 +67,8 @@ class GetCloudOverviewParams(ConnectionIdParams):
 
 
 class CloudOverview(sdl.Entity):
+    id: str = ""
+    title: str = ""
     droplets_running: int = 0
     droplets_off: int = 0
     databases_count: int = 0
@@ -82,6 +87,7 @@ class ListDropletsParams(ConnectionIdParams):
 
 
 class Droplet(sdl.Entity):
+    title: str = ""
     id: int = 0
     name: str = ""
     status: str = ""
@@ -95,6 +101,8 @@ class Droplet(sdl.Entity):
 
 
 class DropletList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     droplets: list[Droplet] = []
 
 
@@ -103,6 +111,8 @@ class DropletResourceParams(ConnectionIdParams):
 
 
 class DropletActionResult(sdl.Entity):
+    id: str = ""
+    title: str = ""
     droplet_id: int = 0
     action: str = ""
 
@@ -117,12 +127,16 @@ class ListSpacesParams(ConnectionIdParams):
 
 
 class SpacesBucket(sdl.Entity):
+    id: str = ""
+    title: str = ""
     name: str = ""
     region: str = ""
     created_at: str = ""
 
 
 class SpacesBucketList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     buckets: list[SpacesBucket] = []
 
 
@@ -136,6 +150,7 @@ class ListDatabasesParams(ConnectionIdParams):
 
 
 class ManagedDatabase(sdl.Entity):
+    title: str = ""
     id: str = ""
     name: str = ""
     engine: str = ""
@@ -146,6 +161,8 @@ class ManagedDatabase(sdl.Entity):
 
 
 class ManagedDatabaseList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     databases: list[ManagedDatabase] = []
 
 
@@ -159,6 +176,7 @@ class ListKubernetesParams(ConnectionIdParams):
 
 
 class KubernetesCluster(sdl.Entity):
+    title: str = ""
     id: str = ""
     name: str = ""
     version: str = ""
@@ -168,6 +186,8 @@ class KubernetesCluster(sdl.Entity):
 
 
 class KubernetesClusterList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     clusters: list[KubernetesCluster] = []
 
 
@@ -181,6 +201,7 @@ class ListLoadBalancersParams(ConnectionIdParams):
 
 
 class LoadBalancer(sdl.Entity):
+    title: str = ""
     id: str = ""
     name: str = ""
     status: str = ""
@@ -189,6 +210,8 @@ class LoadBalancer(sdl.Entity):
 
 
 class LoadBalancerList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     load_balancers: list[LoadBalancer] = []
 
 
@@ -202,6 +225,8 @@ class ListMonitoringAlertsParams(ConnectionIdParams):
 
 
 class MonitoringAlert(sdl.Entity):
+    id: str = ""
+    title: str = ""
     uuid: str = ""
     type: str = ""
     description: str = ""
@@ -209,6 +234,8 @@ class MonitoringAlert(sdl.Entity):
 
 
 class MonitoringAlertList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     alerts: list[MonitoringAlert] = []
 
 
@@ -222,6 +249,8 @@ class GetBillingParams(ConnectionIdParams):
 
 
 class BillingBalance(sdl.Entity):
+    id: str = ""
+    title: str = ""
     month_to_date_balance: str = ""
     account_balance: str = ""
     month_to_date_usage: str = ""
